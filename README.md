@@ -107,6 +107,14 @@ Open **[http://localhost:8080](http://localhost:8080)** in your browser.
 
 > **Optional Live Gemini Mode:** By default, the app uses a built-in deterministic fallback when no API key or GCP credentials are set. To use live Gemini 2.5 Flash locally, set `GOOGLE_API_KEY` (or configure `GOOGLE_CLOUD_PROJECT` + ADC).
 
+### 3. Try the Mutual Consent Flow (2-Window Demo)
+1. Open **[http://localhost:8080](http://localhost:8080)** in a normal browser window (**Patron A**) and switch to **Café Lounge**.
+2. Open **[http://localhost:8080](http://localhost:8080)** in an **Incognito / Private** window (**Patron B**, so it gets a separate anonymous session) and switch to **Café Lounge**.
+3. Refresh Patron A's **Café Lounge** tab, find Patron B's alias, and click **Wave 👋**.
+4. Within ~3 seconds, Patron B's Incognito window displays the **Connection Request** modal. Click **Consent to Connect ✓** — both windows immediately unlock the ephemeral chat room with a Gemini icebreaker.
+
+> *(Note: Seeded sample patrons like `SolarRoast #118` are static demo entries, so waving at them remains in `PENDING_CONSENT` unless accepted via another session.)*
+
 ---
 
 ## 🧪 Running Tests & AI Safety Evals
