@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ app_name }} — PlainMenu & Anonymous Connect</title>
+  <!-- Tailwind CSS via allowlisted gstatic dependency -->
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-[#FDFBF7] text-[#2C1810] font-sans min-h-screen p-3 md:p-6 pb-20">
+  
+  <div class="max-w-md mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border border-[#EADDCD]">
+    
+    <!-- Top Navigation Header -->
+    <header class="bg-[#2C1810] text-[#FDFBF7] p-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl">☕</span>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">The Café Companion</h1>
+          <p class="text-xs text-[#C4A482]">Table 4 • Artisan Roastery</p>
+        </div>
+      </div>
+      <!-- Language Selector -->
+      <div class="flex items-center gap-1 bg-[#44281D] px-2.5 py-1 rounded-full text-xs">
+        <span>🌐</span>
+        <select id="langSelect" onchange="onLanguageChange()" class="bg-transparent text-xs text-[#FDFBF7] outline-none cursor-pointer">
+          <option value="en" class="text-black" selected>English</option>
+          <option value="hi" class="text-black">हिन्दी (Hindi)</option>
+          <option value="es" class="text-black">Español</option>
+          <option value="fr" class="text-black">Français</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Navigation Segmented Tabs -->
+    <nav class="grid grid-cols-2 bg-[#F5EDE3] p-1.5 m-3 rounded-2xl text-sm font-semibold">
+      <button id="tabMenuBtn" onclick="showTab('menu')" class="py-2.5 rounded-xl transition-all shadow-sm bg-white text-[#2C1810] flex items-center justify-center gap-2">
+        <span>📖</span> <span id="tabMenuLabel">PlainMenu</span>
+      </button>
+      <button id="tabLoungeBtn" onclick="showTab('lounge')" class="py-2.5 rounded-xl transition-all text-[#6F4E37] hover:text-[#2C1810] flex items-center justify-center gap-2">
+        <span>🤝</span> <span id="tabLoungeLabel">Café Lounge</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: PLAINMENU ==================== -->
+    <section id="tabMenu" class="p-4 space-y-4">
+      
+      <!-- Jargon Buster Banner -->
+      <div class="bg-gradient-to-r from-[#FFF5EB] to-[#FFF0E0] p-3.5 rounded-2xl border border-[#F0D5BE]">
+        <div class="flex items-start gap-2.5">
+          <span class="text-xl">✨</span>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#E2725B]" id="jargonTitle">Zero Pretentious Jargon</h3>
+            <p class="text-xs text-[#6F4E37] mt-0.5" id="jargonDesc">
+              We removed the fancy barista words so you know exactly how it tastes and what ingredients are inside.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Search & Custom AI Jargon Demystifier -->
+      <div class="space-y-2">
+        <div class="relative">
+          <input type="text" id="menuSearch" oninput="onSearchInput()" placeholder="Search or type any confusing menu word..." 
+                 class="w-full pl-9 pr-24 py-2.5 text-xs bg-[#FAF5EE] border border-[#E0D0C0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#6F4E37]">
+          <span class="absolute left-3 top-2.5 text-xs text-gray-400">🔍</span>
+          <button id="askGeminiBtn" onclick="openCustomDecodeModal()" class="absolute right-1.5 top-1.5 bg-[#6F4E37] text-white text-[10px] font-semibold px-2.5 py-1.5 rounded-lg hover:bg-[#44281D]">
+            ✨ Ask Gemini
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Items Container -->
+      <div id="menuItemsContainer" class="space-y-3">
+        <div class="text-center py-8 text-xs text-gray-500">Loading café menu...</div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CAFÉ LOUNGE (ANONYMOUS CONNECT) ==================== -->
+    <section id="tabLounge" class="p-4 space-y-4 hidden">
+      
+      <!-- My Anonymous Persona -->
+      <div class="bg-[#FAF5EE] p-4 rounded-2xl border border-[#EADDCD] space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div id="myAvatar" class="w-10 h-10 rounded-full bg-[#6F4E37] text-white flex items-center justify-center text-lg">☕</div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span id="myAlias" class="text-sm font-bold text-[#2C1810]">Joining Lounge...</span>
+                <span id="anonymousBadge" class="bg-green-100 text-green-700 text-[10px] px-1.5 py-0.5 rounded-full font-medium">Anonymous</span>
+              </div>
+              <p id="noPersonalInfo" class="text-[11px] text-[#6F4E37]">Zero personal info is shared</p>
+            </div>
+          </div>
+          <button id="rerollBtn" onclick="rerollPersona()" class="text-xs text-[#E2725B] hover:underline font-medium">Reroll 🎲</button>
+        </div>
+
+        <!-- Current Vibe Selector -->
+        <div>
+          <label id="vibeLabel" class="text-xs font-semibold text-[#2C1810] block mb-1.5">My Current Vibe Today:</label>
+          <div class="grid grid-cols-2 gap-2 text-xs" id="vibeSelector">
+            <button data-vibe="Coding & Tech" onclick="setMyVibe('Coding & Tech')" class="vibe-btn active p-2 rounded-xl border border-[#6F4E37] bg-[#6F4E37] text-white font-medium text-left">💻 Coding & Tech</button>
+            <button data-vibe="Reading a Book" onclick="setMyVibe('Reading a Book')" class="vibe-btn p-2 rounded-xl border border-[#E0D0C0] bg-white text-[#2C1810] text-left">📚 Reading a Book</button>
+            <button data-vibe="Casual Chat" onclick="setMyVibe('Casual Chat')" class="vibe-btn p-2 rounded-xl border border-[#E0D0C0] bg-white text-[#2C1810] text-left">☕ Casual Chat</button>
+            <button data-vibe="Silent Cowork" onclick="setMyVibe('Silent Cowork')" class="vibe-btn p-2 rounded-xl border border-[#E0D0C0] bg-white text-[#2C1810] text-left">🤫 Silent Cowork</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Double Opt-In Privacy Notice -->
+      <div class="bg-[#EEF7EE] p-3 rounded-xl border border-[#C8E6C9] flex items-start gap-2 text-xs text-[#2E7D32]">
+        <span class="text-base">🛡️</span>
+        <div>
+          <p id="shieldTitle" class="font-bold">Double Opt-In Shield Active</p>
+          <p id="shieldDesc" class="text-[11px] text-green-800">You can only connect or message if <strong>both</strong> you and the other person give mutual consent.</p>
+        </div>
+      </div>
+
+      <!-- Active Café Patrons List -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 id="patronsHeading" class="text-xs font-bold text-[#6F4E37] uppercase tracking-wider">Patrons Here Right Now</h3>
+          <span id="patronCountBadge" class="text-[10px] bg-[#F5EDE3] text-[#6F4E37] px-2 py-0.5 rounded-full font-semibold">...</span>
+        </div>
+        <div class="space-y-2.5" id="patronsList">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Jargon Decoder Modal -->
+    <div id="customDecodeModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#EADDCD]">
+        <div class="flex justify-between items-center">
+          <h3 id="customDecodeTitle" class="font-bold text-sm text-[#2C1810]">✨ Demystify Any Menu Item</h3>
+          <button onclick="closeCustomDecodeModal()" class="text-gray-400 hover:text-black">✕</button>
+        </div>
+        <p id="customDecodeDesc" class="text-xs text-gray-500">Paste or type any confusing barista description to get the plain taste & ingredients:</p>
+        <input type="text" id="customItemName" placeholder="e.g. Geisha Anaerobic Cold Extraction" class="w-full text-xs p-2.5 border rounded-xl">
+        <textarea id="customItemDesc" placeholder="Description or ingredients (optional)" rows="2" class="w-full text-xs p-2.5 border rounded-xl"></textarea>
+        
+        <button id="btnDecodeSubmit" onclick="submitCustomDecode()" class="w-full py-2.5 bg-[#6F4E37] text-white text-xs font-bold rounded-xl hover:bg-[#44281D]">
+          Explain in Plain Words
+        </button>
+
+        <!-- Result Box -->
+        <div id="customDecodeResult" class="hidden bg-[#FAF5EE] p-3 rounded-xl border border-[#EADDCD] text-xs space-y-1.5">
+          <h4 id="customResultTitle" class="font-bold text-[#2C1810]"></h4>
+          <p id="customResultTaste" class="text-gray-700"></p>
+          <div class="pt-1 border-t text-[11px] text-gray-600" id="customResultIngredients"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mutual Consent Modal (Double Opt-In Gate) -->
+    <div id="consentModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#EADDCD]">
+        <div class="text-center space-y-1">
+          <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto text-2xl">🤝</div>
+          <h3 id="consentTitle" class="font-bold text-base text-[#2C1810]">Connection Request</h3>
+          <p id="consentSubtitle" class="text-xs text-gray-500">A fellow patron wants to connect with you.</p>
+        </div>
+
+        <div class="bg-[#FAF5EE] p-3 rounded-xl text-xs space-y-1 border border-[#EADDCD]">
+          <p><strong id="consentAliasLabel">Patron Alias:</strong> <span id="modalAlias" class="font-semibold text-[#6F4E37]">SolarRoast #118</span></p>
+          <p><strong id="consentVibeLabel">Their Vibe:</strong> <span id="modalVibe" class="font-semibold text-gray-800">💻 Coding & Tech</span></p>
+          <p id="consentPrivacyNote" class="text-[11px] text-gray-500 pt-1">Zero contact details or personal identity will ever be revealed.</p>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="consentDeclineBtn" onclick="handleConsentResponse(false)" class="flex-1 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-gray-600 hover:bg-gray-50">
+            Decline Silently
+          </button>
+          <button id="consentAcceptBtn" onclick="handleConsentResponse(true)" class="flex-1 py-2.5 rounded-xl bg-[#2E7D32] text-white text-xs font-semibold hover:bg-green-700 shadow-sm">
+            Consent to Connect ✓
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Connected Chat Modal -->
+    <div id="connectedModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-green-200">
+        <div class="text-center space-y-1">
+          <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto text-2xl">🎉</div>
+          <h3 id="connectedTitle" class="font-bold text-base text-[#2E7D32]">Mutual Match Connected!</h3>
+          <p id="connectedSubtitle" class="text-xs text-gray-600">Both of you gave consent to connect.</p>
+        </div>
+
+        <!-- Icebreaker Box -->
+        <div class="bg-amber-50 p-3 rounded-xl text-xs border border-amber-200 text-[#6F4E37]">
+          <p id="icebreakerLabel" class="font-semibold text-amber-900 mb-0.5">💡 Gemini Icebreaker:</p>
+          <p id="icebreakerText">"Ask about the cool tech stack or book they are enjoying today!"</p>
+        </div>
+
+        <!-- Messages Box -->
+        <div class="h-40 bg-[#FAF5EE] rounded-xl p-2.5 overflow-y-auto space-y-2 text-xs border border-[#EADDCD]" id="chatBox">
+          <!-- Chat messages rendered dynamically -->
+        </div>
+
+        <!-- Message Input -->
+        <div class="flex gap-1.5">
+          <input type="text" id="chatInput" placeholder="Send anonymous message..." 
+                 onkeypress="if(event.key==='Enter') sendChatMessage()"
+                 class="flex-1 px-3 py-2 text-xs border border-gray-300 rounded-xl focus:outline-none">
+          <button id="chatSendBtn" onclick="sendChatMessage()" class="bg-[#2C1810] text-white px-3 py-2 rounded-xl text-xs font-semibold">Send</button>
+        </div>
+
+        <button id="chatCloseBtn" onclick="closeConnectedModal()" class="w-full py-2 text-xs text-red-600 hover:underline font-medium">
+          Close / End Chat
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

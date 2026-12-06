@@ -1,0 +1,41 @@
+/* The Café Companion Custom Styles */
+
+:root {
+  --bg-cream: #FDFBF7;
+  --coffee-dark: #2C1810;
+  --coffee-medium: #6F4E37;
+  --coffee-light: #C4A482;
+  --accent-warm: #E2725B;
+  --accent-green: #2E7D32;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--coffee-dark);
+}
+
+.vibe-btn.active {
+  background-color: var(--coffee-medium) !important;
+  color: white !important;
+  border-color: var(--coffee-medium) !important;
+  font-weight: 600;
+}
+
+/* Smooth transitions */
+button, input, select, textarea {
+  transition: all 0.15s ease-in-out;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF5EE;
+}
+::-webkit-scrollbar-thumb {
+  background: #E0D0C0;
+  border-radius: 9999px;
+}

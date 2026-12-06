@@ -1,0 +1,77 @@
+[
+  {
+    "id": "pour-over-geisha",
+    "fancy_name": "Micro-lot Anaerobic Ferment Geisha Pour-Over with Cascara Reduction",
+    "category": "Coffee",
+    "price": "₹280",
+    "raw_description": "Single-origin anaerobic washed roast exhibiting bright stone-fruit acidity, bergamot top notes, and complex floral jasmine aromatics.",
+    "preset_taste": {
+      "plain_title": "Light & Fruity Hand-Filtered Coffee",
+      "taste_summary": "Extremely light, refreshing, and crisp like peach-infused iced tea. Has a natural fruity tang with zero bitter burnt taste.",
+      "ingredients": ["Purified hot water", "Specialty Arabica coffee beans"],
+      "allergens": ["None"],
+      "caffeine_level": "Medium",
+      "meters": { "sweetness": 65, "bitterness": 15, "acidity": 70, "creaminess": 0 }
+    }
+  },
+  {
+    "id": "cortado-ristretto",
+    "fancy_name": "Artisanal Double-Ristretto Cortado with Microfoam Suspension",
+    "category": "Coffee",
+    "price": "₹190",
+    "raw_description": "Short-pulled double shot pulled through bottomless portafilter, cut with equal parts velvety steamed whole dairy emulsion.",
+    "preset_taste": {
+      "plain_title": "Strong Coffee with Half Warm Creamy Milk",
+      "taste_summary": "Intense, bold espresso flavor immediately rounded out and softened by an equal amount of warm, rich milk.",
+      "ingredients": ["Espresso coffee concentrate", "Whole cow's milk (or oat milk)"],
+      "allergens": ["Dairy (optional Oat)"],
+      "caffeine_level": "High",
+      "meters": { "sweetness": 35, "bitterness": 70, "acidity": 25, "creaminess": 60 }
+    }
+  },
+  {
+    "id": "matcha-ceremonial",
+    "fancy_name": "Ceremonial Grade Uji Matcha with Stone-Milled Oat Elixir",
+    "category": "Tea",
+    "price": "₹240",
+    "raw_description": "First-harvest ceremonial green tea ground on granite millstones, whisked into an emulsified plant-based oat decoction.",
+    "preset_taste": {
+      "plain_title": "Earthy Japanese Green Tea with Smooth Oat Milk",
+      "taste_summary": "Gentle, grassy herbal taste with subtle natural sweetness. 100% dairy-free, rich and soothing.",
+      "ingredients": ["Japanese matcha green tea powder", "Oat milk", "Natural agave nectar"],
+      "allergens": ["Oats / Gluten (traces)"],
+      "caffeine_level": "Low",
+      "meters": { "sweetness": 45, "bitterness": 30, "acidity": 5, "creaminess": 75 }
+    }
+  },
+  {
+    "id": "affogato-single-estate",
+    "fancy_name": "Single-Estate Espresso Drench over Madagascan Vanilla Gelato",
+    "category": "Dessert",
+    "price": "₹220",
+    "raw_description": "Hot pressure-extracted espresso pulled tableside over hand-churned bourbon vanilla bean gelato quenelle.",
+    "preset_taste": {
+      "plain_title": "Hot Espresso Poured Over Cold Vanilla Ice Cream",
+      "taste_summary": "The ultimate hot-and-cold contrast: sweet, creamy melted vanilla ice cream mixing with bittersweet hot espresso.",
+      "ingredients": ["Hot espresso shot", "Vanilla bean milk ice cream"],
+      "allergens": ["Dairy", "Eggs"],
+      "caffeine_level": "Medium",
+      "meters": { "sweetness": 80, "bitterness": 50, "acidity": 10, "creaminess": 90 }
+    }
+  },
+  {
+    "id": "shokupan-avocado-tartine",
+    "fancy_name": "Fermented Shokupan Tartine with Emulsified Hass Pulp & Maldon Crystals",
+    "category": "Food",
+    "price": "₹260",
+    "raw_description": "Thick-cut Japanese milk toast crisped in ghee, layered with cold-pressed avocado pulp, micro-radish, and flaked sea salt.",
+    "preset_taste": {
+      "plain_title": "Crispy Avocado Toast on Fluffy Japanese Bread",
+      "taste_summary": "Crunchy on the outside, pillow-soft inside, topped with fresh creamy mashed avocado and a pinch of crunchy sea salt.",
+      "ingredients": ["Japanese milk bread", "Fresh avocado", "Olive oil", "Lemon juice", "Flaked salt"],
+      "allergens": ["Gluten", "Dairy"],
+      "caffeine_level": "None",
+      "meters": { "sweetness": 20, "bitterness": 5, "acidity": 40, "creaminess": 70 }
+    }
+  }
+]
